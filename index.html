@@ -1,84 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>American Finance | Loan Options</title>
 <style>
-:root{--blue:#155eef;--navy:#102a56;--ink:#172b4d;--muted:#64748b;--line:#e5eaf2;--bg:#f5f8fc;--white:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.wrap{max-width:1120px;margin:auto;padding:0 22px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:.2px}.brand span{color:var(--blue)}
-nav a{color:#334155;text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
-.hero{background:linear-gradient(120deg,#102a56,#155eef);color:white;padding:70px 0}
-.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;max-width:690px;margin:0 0 18px}.hero p{max-width:650px;color:#e4edff;font-size:17px}
-.btn{display:inline-block;border:0;border-radius:10px;padding:13px 20px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
-.btn.white{background:#fff;color:var(--navy);margin-top:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
-section{padding:48px 0}.section-title{font-size:29px;color:var(--navy);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #102a5608}
-.card h3{margin:8px 0;color:var(--navy)}.ico{font-size:27px}
-.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label{display:block;font-weight:700;font-size:13px;margin:0 0 7px}
-input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:12px;font:inherit;background:white;color:var(--ink)}
-.field{margin-bottom:16px}.notice{background:#fff8e7;border:1px solid #f2d38a;color:#78520a;padding:14px 16px;border-radius:12px;font-size:13px;margin:18px 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.step{border:1px solid var(--line);border-radius:13px;padding:18px;background:#fff}
-.step strong{display:block;color:var(--navy);margin-bottom:5px}.status{display:inline-block;background:#fff1d6;color:#8a5700;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800}
-.small{font-size:12px;color:var(--muted)}.hidden{display:none}
-footer{background:#102a56;color:#dbe7ff;padding:30px 0;font-size:13px}
-@media(max-width:700px){nav{display:none}.form-layout{grid-template-columns:1fr}.hero{padding:52px 0}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav"><div class="brand">AMERICAN <span>FINANCE</span></div><nav><a href="#loans">Loan Options</a><a href="#apply">Apply</a><a href="#about">About</a></nav></div></header>
-<main>
-<div class="hero"><div class="wrap"><h1>Explore financing options for your next step.</h1><p>Review general loan categories and learn what information may be needed for an application. This website is a demonstration and does not offer or arrange credit.</p><a class="btn white" href="#loans">Explore loan options</a></div></div>
-<section id="loans"><div class="wrap"><h2 class="section-title">Loan Categories</h2><p class="sub">Illustrative categories only. Availability, eligibility, rates and terms are not provided.</p>
-<div class="grid">
-<div class="card"><div class="ico">👤</div><h3>Personal Loan</h3><p class="small">For general personal financing needs.</p></div>
-<div class="card"><div class="ico">🏢</div><h3>Business Loan</h3><p class="small">For business-related financing needs.</p></div>
-<div class="card"><div class="ico">🎓</div><h3>Student Loan</h3><p class="small">For education-related financing information.</p></div>
-<div class="card"><div class="ico">🚗</div><h3>Auto Loan</h3><p class="small">For vehicle financing information.</p></div>
-<div class="card"><div class="ico">🏠</div><h3>Home Loan</h3><p class="small">For home purchase financing information.</p></div>
-<div class="card"><div class="ico">💳</div><h3>Debt Consolidation</h3><p class="small">For understanding consolidation options.</p></div>
-</div></div></section>
-<section id="apply"><div class="wrap"><h2 class="section-title">Loan Application Demo</h2><p class="sub">Try the sample form with fictional details only.</p>
-<div class="notice"><b>Demo safety notice:</b> Do not enter real personal information, Social Security numbers, bank details, or upload real identity documents. This demo does not transmit or store application data.</div>
-<div class="card">
-<form id="loanForm">
-<div class="form-layout">
-<div class="field"><label for="loanType">Loan category</label><select id="loanType" required><option value="">Select a category</option><option>Personal Loan</option><option>Business Loan</option><option>Student Loan</option><option>Auto Loan</option><option>Home Loan</option><option>Debt Consolidation</option></select></div>
-<div class="field"><label for="amount">Requested amount (USD)</label><select id="amount" required><option value="">Select an amount</option><option>$1,000–$5,000</option><option>$5,001–$10,000</option><option>$10,001–$25,000</option><option>$25,001+</option></select></div>
-<div class="field"><label for="sampleName">Sample name (fictional)</label><input id="sampleName" placeholder="Example: Alex Sample" required></div>
-<div class="field"><label for="sampleEmail">Sample email</label><input id="sampleEmail" type="email" placeholder="alex@example.test" required></div>
-</div>
-<p class="small">The form below is a local demonstration. Submitting only creates a sample reference number in this browser session.</p>
-<button class="btn" type="submit">Submit Demo Application</button>
-</form>
-<div id="result" class="notice hidden" aria-live="polite"></div>
-</div>
-</div></section>
-<section id="verification"><div class="wrap"><h2 class="section-title">Identity Verification — Preview</h2><p class="sub">The following screens preview a future verification workflow. No camera, file upload, or live-video capture is enabled.</p>
-<div class="steps">
-<div class="step"><strong>1. ID Front Side</strong><p class="small">Preview for USA Driver's License or State ID front side.</p><span class="status">Demo preview only</span></div>
-<div class="step"><strong>2. ID Back Side</strong><p class="small">Preview for the reverse side of the selected ID.</p><span class="status">Demo preview only</span></div>
-<div class="step"><strong>3. Selfie with ID</strong><p class="small">Preview of a future identity-check step.</p><span class="status">Demo preview only</span></div>
-<div class="step"><strong>4. Live Video Check</strong><p class="small">Preview of a future live verification step.</p><span class="status">Demo preview only</span></div>
-</div>
-<div class="notice">Real identity verification requires a properly authorized business, a secure specialist provider, clear user consent, privacy disclosures, and appropriate data-protection controls.</div>
-</div></section>
-<section id="about"><div class="wrap"><h2 class="section-title">About American Finance</h2><p class="sub">American Finance is a demonstration brand concept. No loans are issued, no credit decisions are made, and no applications are sent to a lender through this site.</p></div></section>
-</main>
-<footer><div class="wrap"><b>AMERICAN FINANCE</b><p>This is a non-operational website demo, not a lender, broker, or credit offer. No affiliation with any government agency is claimed.</p><p>© 2026 American Finance Demo</p></div></footer>
-<script>
-document.getElementById('loanForm').addEventListener('submit',function(e){
- e.preventDefault();
- const ref='AF-DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
- const result=document.getElementById('result');
- result.classList.remove('hidden');
- result.innerHTML='<b>Demo application submitted.</b><br>Reference: '+ref+'<br>Status: <b>Pending Review (Demo)</b><br><span class="small">This is a local sample only. No application was sent and no loan review will occur.</span>';
-});
-</script>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f8fc;color:#172b4d;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #e5eaf2}.wrap{max-width:1080px;margin:auto;padding:0 22px}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:800;color:#102a56}.brand span{color:#155eef}
+a{color:#155eef;text-decoration:none;font-weight:700}.hero{background:linear-gradient(120deg,#102a56,#155eef);color:white;padding:65px 0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:0 0 15px}.hero p{max-width:650px;color:#e4edff}
+.btn{display:inline-block;background:#155eef;color:white;padding:12px 18px;border-radius:9px;margin:8px 8px 0 0}
+section{padding:42px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;border:1px solid #e5eaf2;border-radius:14px;padding:20px}.card h3{color:#102a56;margin:8px 0}
+.note{background:#fff8e7;border:1px solid #f2d38a;padding:14px;border-radius:10px;font-size:13px;color:#78520a}
+footer{background:#102a56;color:#dbe7ff;padding:26px 0;font-size:13px}
+</style></head><body>
+<header><div class="wrap"><nav><div class="brand">AMERICAN <span>FINANCE</span></div><a href="/american-finance/admin/">Admin Demo</a></nav></div></header>
+<div class="hero"><div class="wrap"><h1>Explore financing options for your next step.</h1><p>Review general loan categories and learn about common financing options. This demonstration site does not offer, arrange, or approve credit.</p><a class="btn" href="#loans">Explore loan options</a></div></div>
+<section id="loans"><div class="wrap"><h2>Loan Categories</h2><div class="grid">
+<div class="card"><h3>Personal Loan</h3><p>General personal financing information.</p></div><div class="card"><h3>Business Loan</h3><p>Business financing information.</p></div>
+<div class="card"><h3>Student Loan</h3><p>Education financing information.</p></div><div class="card"><h3>Auto Loan</h3><p>Vehicle financing information.</p></div>
+<div class="card"><h3>Home Loan</h3><p>Home purchase financing information.</p></div><div class="card"><h3>Debt Consolidation</h3><p>General consolidation information.</p></div></div></div></section>
+<section><div class="wrap"><div class="note"><b>Demo only:</b> This site does not collect or transmit applications, identity documents, selfies, videos, SSNs, or financial details. The Admin Demo is a public mock-up and is not protected for real customer records.</div></div></section>
+<footer><div class="wrap"><b>AMERICAN FINANCE</b><p>Non-operational demonstration only. Not a lender, broker, or credit offer.</p></div></footer>
 </body></html>
