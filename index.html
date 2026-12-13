@@ -3,137 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>American Finance — Demo</title>
+<title>American Finance | Loan Options</title>
 <style>
-:root{--navy:#103663;--blue:#1767ae;--pale:#edf5ff;--ink:#18324d;--muted:#64788c;--line:#dce6f0;--white:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f8fc;color:var(--ink)}
-header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:.4px;font-size:18px}.brand small{display:block;font-size:10px;color:#c6ddf7;font-weight:500;margin-top:4px}
-nav{display:flex;gap:8px;flex-wrap:wrap}button,.navbtn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
-nav button{background:#244d78}nav button.active{background:#fff;color:var(--navy)}
-main{max-width:1050px;margin:28px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 5px 20px #173b5b0a}
-.hero{background:linear-gradient(120deg,#103663,#1e609d);color:white;padding:34px;border-radius:18px;margin-bottom:18px}
-.hero h1{font-size:clamp(28px,5vw,44px);max-width:650px;margin:12px 0}.hero p{color:#d5e5f5;max-width:600px;line-height:1.6}
-.tag{display:inline-block;background:#e5f1ff;color:#175b9b;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.5px}
-.notice{background:#fff7e7;border:1px solid #f0d69e;color:#70521a;border-radius:10px;padding:13px;font-size:13px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.stat{background:#f3f8fe;border:1px solid var(--line);padding:17px;border-radius:12px}.stat strong{font-size:27px;display:block;margin-top:8px;color:#175b9b}
-label{display:block;font-size:13px;font-weight:700;margin:15px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd8e5;border-radius:9px;font-size:15px;background:white;color:var(--ink)}
-input[type=range]{padding:0;accent-color:var(--blue)}.amount{font-size:30px;font-weight:800;color:var(--blue);margin:8px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.secondary{background:#eaf2fb;color:#174e83}.danger{background:#a93a3a}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.hidden{display:none!important}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:#536b82;background:#f5f8fc}
-.status{font-size:11px;font-weight:800;border-radius:20px;padding:5px 8px;background:#fff2d7;color:#815b0c}.status.approved{background:#e4f6eb;color:#18713b}.status.rejected{background:#fde9e9;color:#a33131}
-footer{padding:25px 5%;text-align:center;color:#6b7e90;font-size:12px}
-@media(max-width:600px){header{padding:14px 18px}main{margin:16px auto}.panel{padding:17px}.hero{padding:24px}table{font-size:11px}th,td{padding:9px 5px}}
+:root{--blue:#155eef;--navy:#102a56;--ink:#172b4d;--muted:#64748b;--line:#e5eaf2;--bg:#f5f8fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:.2px}.brand span{color:var(--blue)}
+nav a{color:#334155;text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(120deg,#102a56,#155eef);color:white;padding:70px 0}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;max-width:690px;margin:0 0 18px}.hero p{max-width:650px;color:#e4edff;font-size:17px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 20px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.white{background:#fff;color:var(--navy);margin-top:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+section{padding:48px 0}.section-title{font-size:29px;color:var(--navy);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #102a5608}
+.card h3{margin:8px 0;color:var(--navy)}.ico{font-size:27px}
+.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 7px}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:12px;font:inherit;background:white;color:var(--ink)}
+.field{margin-bottom:16px}.notice{background:#fff8e7;border:1px solid #f2d38a;color:#78520a;padding:14px 16px;border-radius:12px;font-size:13px;margin:18px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:13px;padding:18px;background:#fff}
+.step strong{display:block;color:var(--navy);margin-bottom:5px}.status{display:inline-block;background:#fff1d6;color:#8a5700;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none}
+footer{background:#102a56;color:#dbe7ff;padding:30px 0;font-size:13px}
+@media(max-width:700px){nav{display:none}.form-layout{grid-template-columns:1fr}.hero{padding:52px 0}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">▣ AMERICAN FINANCE<small>FINANCIAL SERVICES • DEMO</small></div>
-  <nav>
-    <button class="active" data-page="home">Home</button>
-    <button data-page="apply">Apply</button>
-    <button data-page="user">User Dashboard</button>
-    <button data-page="admin">Admin Panel</button>
-  </nav>
-</header>
+<header><div class="wrap nav"><div class="brand">AMERICAN <span>FINANCE</span></div><nav><a href="#loans">Loan Options</a><a href="#apply">Apply</a><a href="#about">About</a></nav></div></header>
 <main>
-  <section id="home" class="page">
-    <div class="hero">
-      <span class="tag">ONLINE LOAN PLATFORM · DEMO</span>
-      <h1>Financial solutions, made simple.</h1>
-      <p>Explore a sample loan application experience with American Finance. This prototype uses fictional demo records only.</p>
-      <button onclick="showPage('apply')">Explore Application →</button>
-    </div>
-    <div class="panel">
-      <h2>How it works</h2>
-      <div class="grid">
-        <div class="stat">01 · Profile<p class="muted">Enter fictional applicant details.</p></div>
-        <div class="stat">02 · Application<p class="muted">Choose an example amount and purpose.</p></div>
-        <div class="stat">03 · Review<p class="muted">View the demo status.</p></div>
-      </div>
-    </div>
-    <div class="notice"><b>Demo only:</b> This is not a lender, credit offer, or live application service. Do not enter real SSNs, ID numbers, bank details, passwords, or upload identity documents.</div>
-  </section>
-
-  <section id="apply" class="page hidden">
-    <div class="panel">
-      <span class="tag">SAMPLE APPLICATION</span><h2>Loan Application</h2>
-      <p class="muted">Use fictional information only. The form does not collect government ID or financial account details.</p>
-      <label>Demo name</label><input id="appName" placeholder="Example: Alex Morgan" maxlength="60">
-      <label>Requested amount</label><div class="amount" id="amountLabel">$5,000</div>
-      <input id="amount" type="range" min="500" max="10000" step="500" value="5000">
-      <label>Loan purpose</label>
-      <select id="purpose"><option>Personal expenses</option><option>Education</option><option>Home improvement</option><option>Other</option></select>
-      <div class="notice" style="margin-top:16px">No real identity verification is performed. No credit check or lending decision is made.</div>
-      <div class="actions"><button onclick="submitDemo()">Preview Application</button><button class="secondary" onclick="showPage('home')">Cancel</button></div>
-      <p id="formMessage" class="muted"></p>
-    </div>
-  </section>
-
-  <section id="user" class="page hidden">
-    <div class="panel">
-      <span class="tag">USER DASHBOARD</span><h2>My Demo Applications</h2>
-      <p class="muted">Applications shown here exist only in this browser session.</p>
-      <div id="userApplications"><p class="muted">No demo applications yet. Try the sample application.</p></div>
-    </div>
-  </section>
-
-  <section id="admin" class="page hidden">
-    <div class="panel">
-      <span class="tag">ADMIN DEMO</span><h2>Admin Dashboard</h2>
-      <p class="muted">Open demo management view. No authentication or real applicant records are connected.</p>
-      <div class="grid">
-        <div class="stat">Total Applications<strong id="totalCount">2</strong></div>
-        <div class="stat">Pending<strong id="pendingCount">1</strong></div>
-        <div class="stat">Approved<strong id="approvedCount">1</strong></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Application Management</h2>
-      <div style="overflow-x:auto"><table><thead><tr><th>Applicant</th><th>Amount</th><th>Purpose</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminRows"></tbody></table></div>
-      <p class="muted">Use status controls to test the interface. Changes are temporary and are not stored on a server.</p>
-    </div>
-    <div class="notice">Before any real lending operation, obtain applicable state and federal legal guidance, required licenses, compliant privacy/security controls, and an authorized identity-verification provider.</div>
-  </section>
+<div class="hero"><div class="wrap"><h1>Explore financing options for your next step.</h1><p>Review general loan categories and learn what information may be needed for an application. This website is a demonstration and does not offer or arrange credit.</p><a class="btn white" href="#loans">Explore loan options</a></div></div>
+<section id="loans"><div class="wrap"><h2 class="section-title">Loan Categories</h2><p class="sub">Illustrative categories only. Availability, eligibility, rates and terms are not provided.</p>
+<div class="grid">
+<div class="card"><div class="ico">👤</div><h3>Personal Loan</h3><p class="small">For general personal financing needs.</p></div>
+<div class="card"><div class="ico">🏢</div><h3>Business Loan</h3><p class="small">For business-related financing needs.</p></div>
+<div class="card"><div class="ico">🎓</div><h3>Student Loan</h3><p class="small">For education-related financing information.</p></div>
+<div class="card"><div class="ico">🚗</div><h3>Auto Loan</h3><p class="small">For vehicle financing information.</p></div>
+<div class="card"><div class="ico">🏠</div><h3>Home Loan</h3><p class="small">For home purchase financing information.</p></div>
+<div class="card"><div class="ico">💳</div><h3>Debt Consolidation</h3><p class="small">For understanding consolidation options.</p></div>
+</div></div></section>
+<section id="apply"><div class="wrap"><h2 class="section-title">Loan Application Demo</h2><p class="sub">Try the sample form with fictional details only.</p>
+<div class="notice"><b>Demo safety notice:</b> Do not enter real personal information, Social Security numbers, bank details, or upload real identity documents. This demo does not transmit or store application data.</div>
+<div class="card">
+<form id="loanForm">
+<div class="form-layout">
+<div class="field"><label for="loanType">Loan category</label><select id="loanType" required><option value="">Select a category</option><option>Personal Loan</option><option>Business Loan</option><option>Student Loan</option><option>Auto Loan</option><option>Home Loan</option><option>Debt Consolidation</option></select></div>
+<div class="field"><label for="amount">Requested amount (USD)</label><select id="amount" required><option value="">Select an amount</option><option>$1,000–$5,000</option><option>$5,001–$10,000</option><option>$10,001–$25,000</option><option>$25,001+</option></select></div>
+<div class="field"><label for="sampleName">Sample name (fictional)</label><input id="sampleName" placeholder="Example: Alex Sample" required></div>
+<div class="field"><label for="sampleEmail">Sample email</label><input id="sampleEmail" type="email" placeholder="alex@example.test" required></div>
+</div>
+<p class="small">The form below is a local demonstration. Submitting only creates a sample reference number in this browser session.</p>
+<button class="btn" type="submit">Submit Demo Application</button>
+</form>
+<div id="result" class="notice hidden" aria-live="polite"></div>
+</div>
+</div></section>
+<section id="verification"><div class="wrap"><h2 class="section-title">Identity Verification — Preview</h2><p class="sub">The following screens preview a future verification workflow. No camera, file upload, or live-video capture is enabled.</p>
+<div class="steps">
+<div class="step"><strong>1. ID Front Side</strong><p class="small">Preview for USA Driver's License or State ID front side.</p><span class="status">Demo preview only</span></div>
+<div class="step"><strong>2. ID Back Side</strong><p class="small">Preview for the reverse side of the selected ID.</p><span class="status">Demo preview only</span></div>
+<div class="step"><strong>3. Selfie with ID</strong><p class="small">Preview of a future identity-check step.</p><span class="status">Demo preview only</span></div>
+<div class="step"><strong>4. Live Video Check</strong><p class="small">Preview of a future live verification step.</p><span class="status">Demo preview only</span></div>
+</div>
+<div class="notice">Real identity verification requires a properly authorized business, a secure specialist provider, clear user consent, privacy disclosures, and appropriate data-protection controls.</div>
+</div></section>
+<section id="about"><div class="wrap"><h2 class="section-title">About American Finance</h2><p class="sub">American Finance is a demonstration brand concept. No loans are issued, no credit decisions are made, and no applications are sent to a lender through this site.</p></div></section>
 </main>
-<footer>© 2026 American Finance Demo · Independent prototype · Not an offer of credit</footer>
+<footer><div class="wrap"><b>AMERICAN FINANCE</b><p>This is a non-operational website demo, not a lender, broker, or credit offer. No affiliation with any government agency is claimed.</p><p>© 2026 American Finance Demo</p></div></footer>
 <script>
-let applications=[
- {id:1001,name:"Jordan Lee (sample)",amount:2500,purpose:"Education",status:"Pending"},
- {id:1002,name:"Taylor Smith (sample)",amount:4000,purpose:"Home improvement",status:"Approved"}
-];
-let currentId=1003;
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- if(id==='admin')renderAdmin();if(id==='user')renderUser();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-const amount=document.getElementById('amount');
-amount.addEventListener('input',()=>document.getElementById('amountLabel').textContent='$'+Number(amount.value).toLocaleString('en-US'));
-function submitDemo(){
- const name=document.getElementById('appName').value.trim();
- if(!name){document.getElementById('formMessage').textContent='Please enter a fictional demo name.';return}
- applications.unshift({id:currentId++,name:name+' (demo)',amount:Number(amount.value),purpose:document.getElementById('purpose').value,status:'Pending'});
- document.getElementById('formMessage').textContent='Demo application preview created. No real application was submitted.';
- renderUser();renderAdmin();
-}
-function renderUser(){
- const el=document.getElementById('userApplications');
- if(!applications.length){el.innerHTML='<p class="muted">No demo applications yet.</p>';return}
- el.innerHTML=applications.map(a=>`<div class="stat" style="margin:10px 0"><b>#${a.id} · ${escapeHtml(a.name)}</b><p>$${a.amount.toLocaleString('en-US')} · ${escapeHtml(a.purpose)}</p><span class="status ${a.status.toLowerCase()}">${a.status}</span></div>`).join('');
-}
-function renderAdmin(){
- document.getElementById('totalCount').textContent=applications.length;
- document.getElementById('pendingCount').textContent=applications.filter(a=>a.status==='Pending').length;
- document.getElementById('approvedCount').textContent=applications.filter(a=>a.status==='Approved').length;
- document.getElementById('adminRows').innerHTML=applications.map(a=>`<tr><td>${escapeHtml(a.name)}</td><td>$${a.amount.toLocaleString('en-US')}</td><td>${escapeHtml(a.purpose)}</td><td><span class="status ${a.status.toLowerCase()}">${a.status}</span></td><td><select aria-label="Change demo status" onchange="changeStatus(${a.id},this.value)"><option ${a.status==='Pending'?'selected':''}>Pending</option><option ${a.status==='Approved'?'selected':''}>Approved</option><option ${a.status==='Rejected'?'selected':''}>Rejected</option></select></td></tr>`).join('');
-}
-function changeStatus(id,status){const a=applications.find(x=>x.id===id);if(a)a.status=status;renderAdmin();renderUser()}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-renderAdmin();
+document.getElementById('loanForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const ref='AF-DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ const result=document.getElementById('result');
+ result.classList.remove('hidden');
+ result.innerHTML='<b>Demo application submitted.</b><br>Reference: '+ref+'<br>Status: <b>Pending Review (Demo)</b><br><span class="small">This is a local sample only. No application was sent and no loan review will occur.</span>';
+});
 </script>
-</body>
-</html>
+</body></html>
